@@ -1,0 +1,19 @@
+body {
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  background: #000000;
+  color: #AFBFAA;
+}
+
+a {
+  color: #00B7FF;
+}
+.logo {
+  height: 350px;
+  width: auto;
+}
+.playerPlay {
+  color: #00B7FF;
+}
+.opponentPlay {
+  color: #CC4040;
+}

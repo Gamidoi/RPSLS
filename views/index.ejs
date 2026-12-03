@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <img alt="RPSLSLogo" src='/images/RPSLSLogo.png' class='logo' />
+    <h1><%= title %></h1>
+    <% if (rounds[0]) { %>
+      <h2>Last Round Results: </h2>
+      <br>
+    <% } %>
+    <% rounds.forEach((round) => { %>
+      <span class="playerPlay"><%= round.player %></span>
+      <span class="opponentPlay"><%= round.opponent %></span>
+      <span class="resultPlay"><%= round.result %></span>
+      <br>
+    <% }) %>
+    <span><%= results %></span>
+    <form id="gameForm" method="post" >
+      <label for="playCount">Number of Plays: </label>
+      <input
+              type="number"
+              min="3" max="12"
+              class="numberSelect"
+              id="playCount"
+              name="playCount"
+              value="3"
+              onChange="verifyCount()">
+      <br>
+      <label for="inString">Enter your next play: </label>
+      <input type="text" class="textInput" id="inString" name="inString">
+      <label for="opponent">Choose your Opponent: </label>
+      <select class="textInput" name="opponent" id="opponent">
+        <option value="AverageJoe" selected>Average Joe</option>
+        <option value="BasicBill">Basic Bill</option>
+        <option value="Spock">Spock</option>
+        <option value=null>Rocky</option>
+      </select>
+      <input type="hidden" id="plays" name="plays">
+      <br>
+      <span id="warning"></span>
+      <br>
+      <input type="button" class="button" onClick="addInString()" value="Submit"/>
+    </form>
+    <list id="inputs">
+    </list>
+    <script src="/javascripts/HashAlgo.js"></script>
+    <script>
+
+      const plays = [];
+
+      function addInString() {
+        let inputElement = document.getElementById("inString");
+        let thisPlay = inputElement.value.trim();
+        if (thisPlay) {
+          plays.push(thisPlay);
+          inputElement.value = "";
+          let inputList = document.getElementById("inputs");
+          let thisInput = document.createElement('li');
+          thisInput.innerHTML = thisPlay + ': ' + hashAlgo(thisPlay);
+          inputList.appendChild(thisInput);
+          let warning = document.getElementById("warning");
+          warning.innerHTML = "";
+        } else {
+          let warning = document.getElementById("warning");
+          warning.innerHTML = "That was not a valid input, please try again.";
+        }
+        let playCount = document.getElementById("playCount").value.trim();
+        if (!playCount) {
+          playCount = 3;
+        }
+        if (plays.length >= parseInt(playCount)) {
+          finalizeAndSubmit();
+        }
+      }
+
+      function verifyCount() {
+        let playCount = document.getElementById("playCount").value.trim();
+        if (!!playCount) {
+          if (plays.length >= parseInt(playCount)) {
+            finalizeAndSubmit();
+          }
+        }
+      }
+
+      function finalizeAndSubmit() {
+        document.getElementById("plays").value = JSON.stringify(plays);
+        document.getElementById("gameForm").requestSubmit();
+      }
+
+      const input = document.getElementById("inString");
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          addInString();
+        }
+      });
+    </script>
+  </body>
+</html>
