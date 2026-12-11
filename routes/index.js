@@ -29,11 +29,12 @@ router.post('/', function(req, res, next) {
     let opponentMove = opponentMoves.shift();
     let resultKey =  determineWinner(hashAlgo(playerMove), opponentMove)
     playerScore += resultKey;
-    playerMove = playerMove + ": " + hashAlgo(playerMove);
+    playerMove = playerMove + "' became '" + hashAlgo(playerMove);
     rounds.push({
       player: playerMove,
       opponent: opponentMove,
-      result: resultMessage(resultKey)
+      result: resultMessage(resultKey),
+      count: (i + 1)
     });
 
   }
@@ -44,7 +45,7 @@ router.post('/', function(req, res, next) {
   });
 })
 function gameResult(score) {
-  if (score < 0) {return 'You lose the game. Better luck next time!'}
+  if (score < 0) {return 'You lost the game. Better luck next time!'}
   if (score > 0) {return 'You won the game! Hooray!'}
   else return 'The game is tied. Try again!'
 }
@@ -55,7 +56,7 @@ function determineOpponent(opponentName, totalPlays) {
     case 'BasicBill':
       return new BasicBill('Paper', totalPlays);
     case 'AverageJoe':
-      return new AverageJoe('AverageJoe', totalPlays);
+      return new AverageJoe('Scissors', totalPlays);
     default:
       return new Opponent('Rock', totalPlays);
   }

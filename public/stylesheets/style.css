@@ -17,3 +17,14 @@ a {
 .opponentPlay {
   color: #CC4040;
 }
+.centerContents {
+  text-align: center;
+  margin: auto;
+}
+.results {
+  font-weight: bold;
+  font-size: 20pt;
+}
+.roundCounter {
+  font-size: 16pt;
+}

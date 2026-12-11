@@ -5,20 +5,24 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel='stylesheet' href='/stylesheets/style.css' />
   </head>
-  <body>
+  <body><div class="centerContents">
     <img alt="RPSLSLogo" src='/images/RPSLSLogo.png' class='logo' />
     <h1><%= title %></h1>
     <% if (rounds[0]) { %>
       <h2>Last Round Results: </h2>
-      <br>
     <% } %>
     <% rounds.forEach((round) => { %>
-      <span class="playerPlay"><%= round.player %></span>
-      <span class="opponentPlay"><%= round.opponent %></span>
-      <span class="resultPlay"><%= round.result %></span>
+      <span class="roundCounter">Round <%= round.count %></span>
+      <br>
+      <span class="playerPlay">You Played: '<%= round.player %>'</span>
+      <span> : </span>
+      <span class="opponentPlay">The Opponent Played '<%= round.opponent %>'</span>
+      <span class="resultPlay"> : <%= round.result %></span>
       <br>
     <% }) %>
-    <span><%= results %></span>
+    <br>
+    <span class="results"><%= results %></span>
+    <br><br>
     <form id="gameForm" method="post" >
       <label for="playCount">Number of Plays: </label>
       <input
@@ -32,6 +36,7 @@
       <br>
       <label for="inString">Enter your next play: </label>
       <input type="text" class="textInput" id="inString" name="inString">
+      <br>
       <label for="opponent">Choose your Opponent: </label>
       <select class="textInput" name="opponent" id="opponent">
         <option value="AverageJoe" selected>Average Joe</option>
@@ -42,7 +47,7 @@
       <input type="hidden" id="plays" name="plays">
       <br>
       <span id="warning"></span>
-      <br>
+      <br><br>
       <input type="button" class="button" onClick="addInString()" value="Submit"/>
     </form>
     <list id="inputs">
@@ -99,5 +104,5 @@
         }
       });
     </script>
-  </body>
+  </div></body>
 </html>
